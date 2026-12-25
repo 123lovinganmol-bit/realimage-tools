@@ -1,8 +1,13 @@
+
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  allowedDevOrigins: [
+    "mae-audio-integrated-mine.trycloudflare.com",
+  ],
+
   turbopack: {
     rules: {
       "*.css": {
@@ -14,3 +19,5 @@ const nextConfig = {
 };
 
 export default nextConfig;
+
+initOpenNextCloudflareForDev();
